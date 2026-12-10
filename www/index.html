@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05080f">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Survival Arena</title>
+<link rel="stylesheet" href="js/game.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<section id="scr-splash" class="screen active"><div class="logo big"><small>PRESENTS</small><h1>SURVIVAL<br><em>ARENA</em></h1></div></section>
+<section id="scr-loading" class="screen">
+  <div class="loading"><div class="logo"><small>SECTOR 7 // LAST STAND</small><h1>SURVIVAL <em>ARENA</em></h1></div>
+    <div class="bar"><i id="load-bar"></i></div><div id="load-text">Starting…</div>
+    <p>Aim for the head — headshots deal almost double damage.</p></div>
+</section>
+<section id="scr-menu" class="screen"></section>
+<section id="scr-missions" class="screen dim"></section>
+<section id="scr-character" class="screen"></section>
+<section id="scr-weapons" class="screen"></section>
+<section id="scr-shop" class="screen dim"></section>
+<section id="scr-daily" class="screen dim"></section>
+<section id="scr-records" class="screen dim"></section>
+<section id="scr-settings" class="screen dim"></section>
+<section id="scr-pause" class="screen veil"></section>
+<section id="scr-gameover" class="screen veil"></section>
+<section id="scr-victory" class="screen veil"></section>
+
+<div id="hud">
+  <div id="vignette"></div>
+  <div id="look-zone"></div>
+  <div id="scope" hidden></div>
+  <div id="damage-dir"></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+  <div id="hitmark"></div>
+  <div id="banner"></div>
+  <div class="vitals">
+    <div class="meter hp"><label>HP</label><div><i id="hp-bar"></i></div><b id="hp-text"></b></div>
+    <div class="meter ar"><label>AR</label><div><i id="ar-bar"></i></div><b id="ar-text"></b></div>
+  </div>
+  <div class="topbar"><span>WAVE <b id="wave">1</b></span><span>HOSTILES <b id="left">0</b></span><span>SCORE <b id="score">0</b></span><span class="gold">◈ <b id="coins">0</b></span></div>
+  <div id="boss" hidden><label>WARLORD</label><div><i id="boss-bar"></i></div></div>
+  <canvas id="radar" width="120" height="120"></canvas>
+  <div class="ammo"><small id="weapon-name"></small><div><b id="ammo"></b><span>/ <i id="spare"></i></span></div><div id="reload-ring" hidden><i id="reload-fill"></i></div></div>
+  <div id="stick-zone"><div id="stick"><div id="knob"></div></div></div>
+  <button class="hud-btn" id="btn-fire">FIRE</button>
+  <button class="hud-btn" id="btn-aim">AIM</button>
+  <button class="hud-btn" id="btn-jump">JUMP</button>
+  <button class="hud-btn" id="btn-reload">RELOAD</button>
+  <button class="hud-btn" id="btn-swap">SWAP</button>
+  <button class="hud-btn" id="btn-pause" aria-label="Pause">❚❚</button>
+</div>
+
+<div id="toasts"></div>
+<div id="fps" hidden></div>
+<div id="rotate"><div>⟳</div>Rotate your device to landscape</div>
+<div id="error" hidden><h2>Something went wrong</h2><p id="error-text"></p><button onclick="location.reload()">Reload</button></div>
+<script src="js/game.js"></script>
+</body>
+</html>

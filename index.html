@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <title>SURVIVAL ARENA</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="boot" class="overlay">
+      <div class="brand-mark">SA</div><p class="eyebrow">TACTICAL COMBAT SIMULATION</p>
+      <h1>SURVIVAL <span>ARENA</span></h1><div class="load-track"><i></i></div>
+      <p class="muted">INITIALIZING ARENA SYSTEMS...</p>
+    </div>
+    <div id="menu" class="overlay hidden">
+      <div class="menu-top"><span class="tag">SECTOR 07 // CLASSIFIED</span><span class="credits">◈ <b id="coinCount">0</b></span></div>
+      <div class="menu-copy"><p class="eyebrow">LAST STAND PROTOCOL</p><h1>SURVIVAL<br><span>ARENA</span></h1>
+      <p class="muted">Survive the waves. Adapt. Eliminate.</p>
+      <div class="menu-actions"><button id="playBtn" class="primary">DEPLOY TO ARENA <span>→</span></button><button id="armoryBtn" class="secondary">WEAPON LOADOUT</button><button id="settingsBtn" class="secondary">SETTINGS</button></div></div>
+      <div class="menu-footer"><span>BUILD 1.0.0</span><span>TRAINING SIMULATION</span></div>
+    </div>
+    <div id="game"></div>
+    <div id="hud" class="hidden">
+      <div class="hud-top"><div class="stat"><small>WAVE</small><strong id="wave">01</strong></div><div class="stat enemies"><small>HOSTILES</small><strong id="hostiles">0</strong></div><div class="stat"><small>ELIMS</small><strong id="kills">0</strong></div><button id="pauseBtn" class="pause">Ⅱ</button></div>
+      <div class="health-panel"><div class="health-label"><span>VITALS</span><b id="healthText">100 / 100</b></div><div class="bar"><i id="healthBar"></i></div><div class="armor-label">ARMOR <b id="armorText">50</b></div><div class="bar armor"><i id="armorBar"></i></div></div>
+      <div class="weapon-panel"><small id="weaponName">ASSAULT RIFLE</small><strong><span id="ammo">30</span><em>/</em><span id="reserve">120</span></strong><button id="reloadBtn">↻</button></div>
+      <div id="crosshair">+</div>
+      <div class="mobile-controls">
+        <div id="stickZone" class="stick-zone"><div id="stick" class="stick"></div></div>
+        <div class="right-controls"><button id="aimBtn" class="control">◎<small>AIM</small></button><button id="jumpBtn" class="control">↑<small>JUMP</small></button><button id="fireBtn" class="fire">FIRE</button></div>
+      </div>
+      <div id="toast"></div>
+    </div>
+    <div id="pauseScreen" class="overlay hidden modal"><div class="modal-card"><p class="eyebrow">MISSION PAUSED</p><h2>REGROUP.</h2><button id="resumeBtn" class="primary">RESUME</button><button id="restartBtn" class="secondary">RESTART RUN</button><button id="menuBtn" class="secondary">MAIN MENU</button></div></div>
+    <div id="endScreen" class="overlay hidden modal"><div class="modal-card"><p class="eyebrow" id="endEyebrow">MISSION REPORT</p><h2 id="endTitle">ELIMINATED</h2><p id="endSummary" class="muted"></p><button id="againBtn" class="primary">PLAY AGAIN</button><button id="endMenuBtn" class="secondary">MAIN MENU</button></div></div>
+    <div id="armoryScreen" class="overlay hidden modal"><div class="modal-card"><p class="eyebrow">FIELD ARMORY</p><h2>LOADOUT</h2><div id="weaponOptions"></div><button id="armoryClose" class="primary">CONFIRM LOADOUT</button></div></div>
+    <div id="settingsScreen" class="overlay hidden modal"><div class="modal-card"><p class="eyebrow">SYSTEM CONFIG</p><h2>SETTINGS</h2><label class="setting">Graphics quality<select id="quality"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label><label class="setting">Sound effects <input id="soundToggle" type="checkbox" checked></label><label class="setting">Sensitivity <input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"></label><button id="settingsClose" class="primary">SAVE SETTINGS</button></div></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "appId": "com.survivalarena.game",
+  "appName": "Survival Arena",
+  "webDir": "www",
+  "backgroundColor": "#05080f",
+  "android": { "backgroundColor": "#05080f" }
+}
